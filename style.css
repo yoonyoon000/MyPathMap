@@ -1,0 +1,574 @@
+:root {
+    --bg: #070708;
+    --text: rgba(255, 255, 255, .92);
+    --muted: rgba(255, 255, 255, .58);
+    --line: rgba(255, 255, 255, .10);
+    --shadow: 0 20px 70px rgba(0, 0, 0, .70);
+
+    --joy: #F6C445;
+    --sad: #5A7CFF;
+    --anger: #FF4D4D;
+    --calm: #44D7A8;
+    --anx: #B46BFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Apple SD Gothic Neo, "Noto Sans KR", sans-serif;
+    background:
+        radial-gradient(900px 520px at 25% 10%, rgba(255, 255, 255, .06), transparent 60%),
+        radial-gradient(700px 450px at 80% 20%, rgba(255, 255, 255, .04), transparent 60%),
+        var(--bg);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.view {
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* login card */
+.card {
+    width: min(440px, 92vw);
+    padding: 28px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .03);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.brand .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .85);
+    box-shadow: 0 0 20px rgba(255, 255, 255, .22);
+}
+
+.brand h1 {
+    font-size: 20px;
+    margin: 0;
+    letter-spacing: .2px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.field span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.field input {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(0, 0, 0, .35);
+    color: var(--text);
+    outline: none;
+}
+
+.field input:focus {
+    border-color: rgba(255, 255, 255, .22);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, .08);
+}
+
+.hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 18px;
+}
+
+.btn {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .03);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, .06);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn.primary {
+    width: 100%;
+    margin-top: 10px;
+    border-color: rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .08);
+}
+
+.btn.primary:hover {
+    background: rgba(255, 255, 255, .11);
+}
+
+.btn.ghost {
+    background: rgba(255, 255, 255, .02);
+}
+
+.btn.ghost[aria-pressed="true"] {
+    border-color: rgba(255, 255, 255, .26);
+    background: rgba(255, 255, 255, .07);
+}
+
+.btn.icon {
+    width: 40px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.btn.mini {
+    height: 28px;
+    width: 28px;
+    padding: 0;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#appView {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* topbar */
+.topbar {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(0, 0, 0, .30);
+    backdrop-filter: blur(12px);
+    position: relative;
+    z-index: 9500;
+}
+
+.topbar .left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar .right {
+    display: flex;
+    gap: 8px;
+}
+
+.pill {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .03);
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+}
+
+.status {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* stage layering */
+.stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    background: #050506;
+    isolation: isolate;
+    /* ✅ 핵심 */
+}
+
+/* Leaflet */
+#map {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+}
+
+/* draw svg */
+#drawSvg {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* map off */
+.stage.map-off #map {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.stage.map-off {
+    background:
+        radial-gradient(900px 520px at 25% 10%, rgba(255, 255, 255, .05), transparent 65%),
+        radial-gradient(650px 420px at 78% 22%, rgba(255, 255, 255, .035), transparent 65%),
+        #040405;
+}
+
+/* ✅ Popup (예쁜 모양 유지 + 최상단 고정) */
+#emotionPopup {
+    position: fixed;
+    /* ✅ Leaflet와 스택 싸움 끝 */
+    z-index: 99999;
+    /* ✅ 최상단 */
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -110%);
+    pointer-events: auto;
+}
+
+.popup {
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .65);
+    backdrop-filter: blur(12px);
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, .65);
+}
+
+.swatches {
+    display: flex;
+    gap: 8px;
+}
+
+.swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    cursor: pointer;
+}
+
+.swatch:hover {
+    transform: translateY(-1px);
+}
+
+.swatch[data-emotion="joy"] {
+    background: var(--joy);
+}
+
+.swatch[data-emotion="sad"] {
+    background: var(--sad);
+}
+
+.swatch[data-emotion="anger"] {
+    background: var(--anger);
+}
+
+.swatch[data-emotion="calm"] {
+    background: var(--calm);
+}
+
+.swatch[data-emotion="anx"] {
+    background: var(--anx);
+}
+
+/* badge */
+.badge {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 8600;
+    padding: 10px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(0, 0, 0, .45);
+    backdrop-filter: blur(12px);
+    font-size: 12px;
+    color: rgba(255, 255, 255, .85);
+}
+
+/* ✅ Drawer (리스트창) — 지도 위로 확실히 */
+.drawer {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 8200;
+    /* ✅ map/svg 위 */
+    width: min(320px, 86vw);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 18px;
+    background: rgba(0, 0, 0, .58);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.drawer.folded .drawer-body {
+    display: none;
+}
+
+.drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .10);
+}
+
+.drawer-title {
+    font-size: 13px;
+    color: rgba(255, 255, 255, .72);
+}
+
+.drawer-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.drawer-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toggleRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .85);
+}
+
+.toggleRow input {
+    accent-color: rgba(255, 255, 255, .85);
+}
+
+.record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: calc(100vh - 220px);
+    overflow: auto;
+    padding-right: 4px;
+}
+
+.record-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, .10);
+    background: rgba(255, 255, 255, .03);
+    cursor: pointer;
+}
+
+.record-item:hover {
+    background: rgba(255, 255, 255, .06);
+}
+
+.record-item.active {
+    border-color: rgba(255, 255, 255, .22);
+}
+
+.record-meta {
+    min-width: 0;
+}
+
+.record-name {
+    font-size: 13px;
+    color: rgba(255, 255, 255, .92);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.record-date {
+    font-size: 11px;
+    color: rgba(255, 255, 255, .55);
+    margin-top: 2px;
+}
+
+.trash {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .10);
+    background: rgba(255, 255, 255, .02);
+    color: rgba(255, 255, 255, .85);
+    cursor: pointer;
+}
+
+.trash:hover {
+    background: rgba(255, 255, 255, .07);
+}
+
+/* Gallery panel */
+.gallery-panel {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    z-index: 8500;
+    /* drawer보다 위 */
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 18px;
+    background: rgba(0, 0, 0, .62);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .10);
+}
+
+.gallery-title {
+    font-size: 13px;
+    color: rgba(255, 255, 255, .70);
+}
+
+.gallery-close {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(255, 255, 255, .03);
+    color: rgba(255, 255, 255, .90);
+    cursor: pointer;
+}
+
+.gallery-body {
+    padding: 12px;
+    overflow: auto;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.gcard {
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(255, 255, 255, .03);
+    border-radius: 16px;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 160px;
+}
+
+.gcard:hover {
+    background: rgba(255, 255, 255, .06);
+}
+
+.gcard:active {
+    transform: translateY(1px);
+}
+
+.gcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.gname {
+    font-size: 14px;
+    color: rgba(255, 255, 255, .92);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gdate {
+    font-size: 11px;
+    color: rgba(255, 255, 255, .55);
+    white-space: nowrap;
+}
+
+.gpreview {
+    width: 100%;
+    flex: 1;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(0, 0, 0, .35);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+.gpreview svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Leaflet 컨트롤 다크 */
+.leaflet-control-zoom a {
+    background: rgba(0, 0, 0, .55) !important;
+    color: var(--text) !important;
+    border-color: rgba(255, 255, 255, .12) !important;
+}
+
+/* gallery card selected */
+.gcard.active {
+    border-color: rgba(255, 255, 255, .28);
+    background: rgba(255, 255, 255, .06);
+}
+
+.gallery-empty {
+    padding: 18px;
+    color: rgba(255, 255, 255, .70);
+    font-size: 13px;
+    border: 1px dashed rgba(255, 255, 255, .12);
+    border-radius: 14px;
+}
